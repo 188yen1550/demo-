@@ -1,0 +1,52 @@
+<div class="page-wrapper">
+
+<div class="location-container">
+  <h2>台南天氣預報</h2>
+  @for(data of locationData;track $index ){
+  <button (click)="go2(data)">{{ data.LocationName }}</button>
+  }
+</div>
+
+
+<h1>-----------------------------------------------------------------------------------</h1>
+  <div>
+    <h3>請選擇欲查詢的天氣項目：</h3>
+    @for(data2 of element?.WeatherElement;track $index){
+      <button (click)="go3(data2)">{{ data2.ElementName}}</button>
+    }
+  </div>
+<h1>-----------------------------------------------------------------------------------</h1>
+  <div class="page-wrapper2">
+
+    @for ( data3 of time;track $index) {
+      @if(data3.StartTime){'時間'{{data3.StartTime}}~{{data3.EndTime}}<br>}
+      @if(data3.DataTime){'時間'{{data3.DataTime}}<br>}
+      @if(data3.ElementValue[0].Temperature){溫度{{data3.ElementValue[0].Temperature}}<br>}
+      @if(data3.ElementValue[0].DewPoint){露點溫度{{data3.ElementValue[0].DewPoint}}<br>}
+      @if(data3.ElementValue[0].RelativeHumidity){相對濕度{{data3.ElementValue[0].RelativeHumidity}}<br>}
+      @if(data3.ElementValue[0].ApparentTemperature){體感溫度{{data3.ElementValue[0].ApparentTemperature}}<br>}
+      @if(data3.ElementValue[0].ComfortIndex){舒適度指數{{data3.ElementValue[0].ComfortIndex}}{{data3.ElementValue[0].ComfortIndexDescription}}<br>}
+      @if(data3.ElementValue[0].WindSpeed){風速{{data3.ElementValue[0].WindSpeed}}{{data3.ElementValue[0].BeaufortScale}}<br>}
+      @if(data3.ElementValue[0].WindDirection){風向{{data3.ElementValue[0].WindDirection}}<br>}
+      @if(data3.ElementValue[0].ProbabilityOfPrecipitation){3小時降雨機率{{data3.ElementValue[0].ProbabilityOfPrecipitation}}%<br>}
+      @if(data3.ElementValue[0].Weather){天氣現象{{data3.ElementValue[0].Weather}}<br>}
+      @if(data3.ElementValue[0].WeatherDescription){天氣預報綜合描述{{data3.ElementValue[0].WeatherDescription}}<br>}
+      <br>
+
+
+      <!-- @for (data4 of time.ElementValue; track $index) {
+        {{ data4.Temperature }}<br>
+      }; -->
+          }
+
+
+
+  </div>
+<!-- <div class="location-container">
+  <h2>選擇資訊</h2>
+  @for(data of locationData;track $index ){
+  <button>{{ data.WeatherElement.ElementName }}</button>
+  }
+</div> -->
+
+</div>
